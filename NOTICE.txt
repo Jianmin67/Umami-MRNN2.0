@@ -1,0 +1,9 @@
+PepFusion-PFN is a research predictor in the Umami-MRNN2.0 series.
+
+The TABPFN-3.5 Model is licensed by Prior Labs GmbH under the TABPFN-3.5 Non-Commercial License.
+Copyright © Prior Labs GmbH 2026.
+THE SERVICES ARE PROVIDED FREE OF CHARGE: COMPANY SHALL NOT BE LIABLE FOR DAMAGES RESULTING FROM SLIGHT NEGLIGENCE. LIABILITY FOR GROSS NEGLIGENCE AND INTENTIONAL MISCONDUCT REMAINS UNAFFECTED.
+
+The Umami-MRNN team adapted TABPFN-3.5 for umami peptide classification by fitting an ensemble on peptide features and adding a probability calibrator. The pretrained checkpoint is distributed byte-for-byte as obtained from Prior Labs. Rights to use TABPFN-3.5 and its derivatives are granted directly by Prior Labs under the accompanying license (licenses/TabPFN-3.5.txt), for the non-commercial, non-production purposes it defines.
+
+The ESM-2 encoder is distributed under the MIT license (licenses/ESM2.txt). The PeptideCLM-2 Hybrid Large encoder is distributed under the MIT license (licenses/PeptideCLM-2.txt). The local file audit for the PeptideCLM encoder is kept alongside the encoder code.

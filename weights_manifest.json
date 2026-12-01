@@ -1,0 +1,161 @@
+{
+  "version": "v2.0.0",
+  "assets": [
+    {
+      "file": "pepfusion-esm2-v2.0.0.zip",
+      "bytes": 1640506615,
+      "sha256": "a306ae555bbf32fb52a7302996f0744724c5e459a3813d463705c86ab860090f",
+      "members": {
+        "weights/pretrained/esm2_650m/config.json": {
+          "sha256": "2bc7910b8dcf9e12c3c0cb4716de6b7aaa60194a4fb9224a2a75bf4161040dfe",
+          "bytes": 751
+        },
+        "weights/pretrained/esm2_650m/model.safetensors": {
+          "sha256": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0",
+          "bytes": 2609506392
+        },
+        "weights/pretrained/esm2_650m/README.md": {
+          "sha256": "2e96afa1faf193ce0feab1fedb9310f048011a48a229e9fd041ecff73424c560",
+          "bytes": 1724
+        },
+        "weights/pretrained/esm2_650m/special_tokens_map.json": {
+          "sha256": "9dca718b379dd7a34e8ec9dec36435f9ce75aa78e0a532177dddad7242d0d053",
+          "bytes": 130
+        },
+        "weights/pretrained/esm2_650m/tokenizer_config.json": {
+          "sha256": "f5eb48943b6fc5c3dc3695a775ad4aa12f955f88c73e0a52f75e9e42a4c3d54c",
+          "bytes": 97
+        },
+        "weights/pretrained/esm2_650m/vocab.txt": {
+          "sha256": "927f51c652e9367fc6a8403c1993df3633df51d79df602ce1c207bf68ad4d867",
+          "bytes": 125
+        },
+        "licenses/ESM2.txt": {
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "bytes": 1088
+        },
+        "NOTICE.txt": {
+          "sha256": "147d343fb88b15eab1c431b03eed79001842d6f99c5b14ceb51eaa76d8321eb1",
+          "bytes": 1094
+        }
+      }
+    },
+    {
+      "file": "pepfusion-peptideclm-v2.0.0.zip",
+      "bytes": 1252234961,
+      "sha256": "f524888be3924b8dcdccb6cc4ccbce65830fee8b6bab5d94494b2bcf517b59b0",
+      "members": {
+        "weights/pretrained/clm_hybrid_large/__init__.py": {
+          "sha256": "a9d40b412d57f23ef80732ca1b25a7cc249282bea5968c3b476dbf5664a14bbc",
+          "bytes": 66
+        },
+        "weights/pretrained/clm_hybrid_large/ChemPepMTR.py": {
+          "sha256": "a3b6c48b48a9035bfda6dc7c29c67d7ed6ce74161a3eb116abe3c8a0a438a395",
+          "bytes": 12905
+        },
+        "weights/pretrained/clm_hybrid_large/code_audit.json": {
+          "sha256": "eea426509072228b0079f5c460babaa68485924dabc4652b126dec7f5dd7cb13",
+          "bytes": 651
+        },
+        "weights/pretrained/clm_hybrid_large/config.json": {
+          "sha256": "b75bfab99cd0b462d267ba3d46f20ab7e706defb446bdee5dbb6aff5dd8bb8f7",
+          "bytes": 372
+        },
+        "weights/pretrained/clm_hybrid_large/config.py": {
+          "sha256": "0c8fdf80e5a6eb86b5e019b50cace117579058d09183d7e45c692f61aef621a5",
+          "bytes": 699
+        },
+        "weights/pretrained/clm_hybrid_large/model.safetensors": {
+          "sha256": "54df16527b91fbf635a395f506c3ec3b97c5d43269d2b9e3d3c4e5a7b09613bb",
+          "bytes": 1346722636
+        },
+        "weights/pretrained/clm_hybrid_large/README.md": {
+          "sha256": "20193b1633c3aff3e2e8fc3e546f7f6051f4977ebfa0d8f97b0bcde645467e9b",
+          "bytes": 796
+        },
+        "weights/pretrained/clm_hybrid_large/revision.json": {
+          "sha256": "dc3526c6ffb658dbd024b714bd7b98fd2f0be9b51fa6402bc943fd5a68d6896c",
+          "bytes": 142
+        },
+        "weights/pretrained/clm_hybrid_large/special_tokens_map.json": {
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "bytes": 695
+        },
+        "weights/pretrained/clm_hybrid_large/tokenizer.json": {
+          "sha256": "d7cfeefb9290fb094430641a53dcfeba580efc60b64bb4a84225366d7dc75d98",
+          "bytes": 11304
+        },
+        "weights/pretrained/clm_hybrid_large/tokenizer_config.json": {
+          "sha256": "09a7db7532214b31a8b6ceacd30e26aad089c2c0364b3b5387b3a3681bd23f63",
+          "bytes": 1135
+        },
+        "licenses/PeptideCLM-2.txt": {
+          "sha256": "4019d584376554eec328fc8de20320949e994bc8035079079134b5880bc68973",
+          "bytes": 1068
+        },
+        "NOTICE.txt": {
+          "sha256": "147d343fb88b15eab1c431b03eed79001842d6f99c5b14ceb51eaa76d8321eb1",
+          "bytes": 1094
+        }
+      }
+    },
+    {
+      "file": "pepfusion-tabpfn-v2.0.0.zip",
+      "bytes": 815551803,
+      "sha256": "a19d74a7fc81e991a119c317b0ac80c4c2bffa916ea8731adfed76ba491a8290",
+      "members": {
+        "weights/pretrained/tabpfn/tabpfn-v3.5-20260909.safetensors": {
+          "sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+          "bytes": 876027932
+        },
+        "licenses/TabPFN-3.5.txt": {
+          "sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+          "bytes": 16905
+        },
+        "NOTICE.txt": {
+          "sha256": "147d343fb88b15eab1c431b03eed79001842d6f99c5b14ceb51eaa76d8321eb1",
+          "bytes": 1094
+        }
+      }
+    },
+    {
+      "file": "pepfusion-fitted-v2.0.0.zip",
+      "bytes": 106768987,
+      "sha256": "b2af6dcc81e7137409c9a63c16adfac8380a5fd0e6797ffe2705e9ea2f5087da",
+      "members": {
+        "descriptors/descriptors.npz": {
+          "sha256": "314359f905d8424a29a56a0af044de0d6f017c0220a56a21334725f1f1713aa4",
+          "bytes": 1363905
+        },
+        "descriptors/esm2_650m.npz": {
+          "sha256": "333d52b2182bc5adb637b974da8ec09a1240ca3369f628dce4bce77e1254017f",
+          "bytes": 15934071
+        },
+        "descriptors/clm_hybrid_large.npz": {
+          "sha256": "efe14e8870dfc297121c21b7eaf5b3799967c356679c6bd0f94cfb9e3c6ebf51",
+          "bytes": 12774125
+        },
+        "model/transform.joblib": {
+          "sha256": "917b3cadb8b22af2fa8881f87fc48b1cdee7fb7426d505b5dd870c932dccd75a",
+          "bytes": 2579641
+        },
+        "model/platt.joblib": {
+          "sha256": "e1148fb9558edae286c0531b2d4b92708b2611adc66a419699e2e76cdfee4d55",
+          "bytes": 863
+        },
+        "model/fit.tabpfn_fit": {
+          "sha256": "4206f9ab5d864dc6a27703c78bdd3ea0ef49170151a03b7ce51e641a14806dc8",
+          "bytes": 74097399
+        },
+        "licenses/TabPFN-3.5.txt": {
+          "sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+          "bytes": 16905
+        },
+        "NOTICE.txt": {
+          "sha256": "147d343fb88b15eab1c431b03eed79001842d6f99c5b14ceb51eaa76d8321eb1",
+          "bytes": 1094
+        }
+      }
+    }
+  ]
+}

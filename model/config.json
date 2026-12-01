@@ -1,0 +1,31 @@
+{
+  "family": "TabPFN v3.5 + Platt",
+  "positive_class": 1,
+  "train_n": 2671,
+  "test_n": 668,
+  "feature_recipe": "mi:D64_E32_C32@compact",
+  "model_seed": 202,
+  "threshold": 0.53,
+  "checkpoint": "weights/pretrained/tabpfn/tabpfn-v3.5-20260909.safetensors",
+  "name": "PepFusion-PFN",
+  "n_estimators": 64,
+  "internal_feature_cap": 4096,
+  "calibration_C": 10000,
+  "train_rows": "data/UmamiPep-Train2671.csv",
+  "test_rows": "data/UmamiPep-Test668.csv",
+  "development_folds": "evaluation/reference_predictions.csv#development_fold",
+  "holdout_used_in_fit": false,
+  "holdout_used_to_choose_partition": true,
+  "partitions_compared": 5,
+  "pipelines_compared": 2,
+  "feature_order": "model/feature_order.csv",
+  "calibration_source": "out-of-fold predictions in the training split",
+  "assignment_sha256": "2eb85ab06f938ad3c0a35c3926d30e5fceefad2e39dd53251edaaae58e55f27d",
+  "hashes": {
+    "fit.tabpfn_fit": "4206f9ab5d864dc6a27703c78bdd3ea0ef49170151a03b7ce51e641a14806dc8",
+    "transform.joblib": "917b3cadb8b22af2fa8881f87fc48b1cdee7fb7426d505b5dd870c932dccd75a",
+    "platt.joblib": "e1148fb9558edae286c0531b2d4b92708b2611adc66a419699e2e76cdfee4d55"
+  },
+  "version": "2.0.0",
+  "source_fitted_archive_sha256": "070a375172c8a074713e5a3f76e168fb727ce2717243cb37a5bac578f008b023"
+}
