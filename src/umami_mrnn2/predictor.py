@@ -40,6 +40,29 @@ def parse_input(source, pool):
     return pd.DataFrame(rows, columns=fields)
 
 
+def load_classifier(checkpoint, device):
+    """Load the original fit with the checkpoint installed on this computer."""
+    from shutil import copyfileobj
+    from tempfile import TemporaryDirectory
+    from zipfile import ZipFile
+
+    from tabpfn import TabPFNClassifier
+
+    # TabPFN 9.2 reads the path recorded on the fitting computer at load time.
+    # Keep the distributed fit intact and rebase that one field in a temporary copy.
+    checkpoint = checkpoint.resolve(strict=True)
+    with TemporaryDirectory(prefix="pepfusion_") as temp:
+        local = Path(temp) / "fit.tabpfn_fit"
+        with ZipFile(MODEL / local.name) as src, ZipFile(local, "w") as dst:
+            params = json.loads(src.read("init_params.json"))
+            params["model_path"] = str(checkpoint)
+            dst.writestr("init_params.json", json.dumps(params, ensure_ascii=True))
+            for name in ("fitted_attrs.joblib", "executor_state.joblib"):
+                with src.open(name) as reader, dst.open(name, "w") as writer:
+                    copyfileobj(reader, writer, 1024 * 1024)
+        return TabPFNClassifier.load_from_fit_state(local, device=device)
+
+
 def score_new(frame, requested_device, config):
     import torch
     from .inputs import Inputs
@@ -64,8 +87,7 @@ def score_new(frame, requested_device, config):
     with threadpool_limits(limits=4):
         transform = joblib.load(MODEL / "transform.joblib")
         features = transform.transform(frame, raw=Inputs(device=device))
-        from tabpfn import TabPFNClassifier
-        classifier = TabPFNClassifier.load_from_fit_state(MODEL / "fit.tabpfn_fit", device=device)
+        classifier = load_classifier(ROOT / config["checkpoint"], device)
         pos = list(classifier.classes_).index(config["positive_class"])
         chunks = np.array_split(features, max(1, int(np.ceil(len(features) / 768))))
         print(f"Scoring with {config['n_estimators']} TabPFN ensemble members ...", flush=True)
@@ -97,8 +119,8 @@ def predict(args):
         fresh = pd.DataFrame({"probability": score_new(novel, args.device, config),
                               "threshold": config["threshold"], "application": "production_refit"}, index=novel.index)
         saved = pd.concat([saved, fresh])
-    if args.threshold == "fixed":
-        saved["threshold"] = 0.5
+    if args.threshold in ("fixed", "0.53"):
+        saved["threshold"] = 0.5 if args.threshold == "fixed" else 0.53
     saved["prediction"] = saved.probability.ge(saved.threshold).astype(int)
     # Assignment by row preserves duplicate inputs, input order and unrelated user metadata.
     result = source.copy()
@@ -106,7 +128,7 @@ def predict(args):
     for col in ("probability", "threshold", "prediction", "application"):
         result[col] = result["sample_id"].map(saved[col])
     result["version"] = config["name"] + " " + config["version"]
-    result["threshold_mode"] = args.threshold
+    result["threshold_mode"] = "fixed_053" if args.threshold == "0.53" else args.threshold
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.output.with_name(args.output.name + "." + uuid4().hex + ".tmp")
     try:
