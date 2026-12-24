@@ -120,32 +120,32 @@
     },
     {
       "file": "pepfusion-fitted-v2.0.0.zip",
-      "bytes": 106768987,
-      "sha256": "b2af6dcc81e7137409c9a63c16adfac8380a5fd0e6797ffe2705e9ea2f5087da",
+      "bytes": 106360743,
+      "sha256": "b6528e0eeab2b30617d7f0bc0e8568fe27cf4148704d4c178f4244d924f020c5",
       "members": {
         "descriptors/descriptors.npz": {
-          "sha256": "314359f905d8424a29a56a0af044de0d6f017c0220a56a21334725f1f1713aa4",
-          "bytes": 1363905
+          "sha256": "8b0815a4c0826529db21049fc91eb5fb49a04db9a7b53abe531458023d0e089d",
+          "bytes": 1358874
         },
         "descriptors/esm2_650m.npz": {
-          "sha256": "333d52b2182bc5adb637b974da8ec09a1240ca3369f628dce4bce77e1254017f",
-          "bytes": 15934071
+          "sha256": "c302ccdb502b8a8d7405461c2c226d51099e7e00947524ea9c2f922ba45e70e5",
+          "bytes": 15933855
         },
         "descriptors/clm_hybrid_large.npz": {
-          "sha256": "efe14e8870dfc297121c21b7eaf5b3799967c356679c6bd0f94cfb9e3c6ebf51",
-          "bytes": 12774125
+          "sha256": "77106879a0b2eace26ecf3d4324b9db7314fb1d7c8e3de8ac71346b47c9cd270",
+          "bytes": 12773943
         },
         "model/transform.joblib": {
-          "sha256": "917b3cadb8b22af2fa8881f87fc48b1cdee7fb7426d505b5dd870c932dccd75a",
-          "bytes": 2579641
+          "sha256": "92fcec0f0de4d30673744f2f81ac9db454dd043d60907d279420e86e7da70229",
+          "bytes": 2380174
         },
         "model/platt.joblib": {
-          "sha256": "e1148fb9558edae286c0531b2d4b92708b2611adc66a419699e2e76cdfee4d55",
-          "bytes": 863
+          "sha256": "cf3c9de8c08949b4e35c845e4dbf5dc3a19c8965a6f0685525e5cdb884c6e226",
+          "bytes": 553
         },
         "model/fit.tabpfn_fit": {
-          "sha256": "4206f9ab5d864dc6a27703c78bdd3ea0ef49170151a03b7ce51e641a14806dc8",
-          "bytes": 74097399
+          "sha256": "7fe6c7a4b22a5d98c8539578bb63e4e067df41f4f3926a19480b73390cd9d328",
+          "bytes": 74254755
         },
         "licenses/TabPFN-3.5.txt": {
           "sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",

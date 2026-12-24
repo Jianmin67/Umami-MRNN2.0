@@ -11,9 +11,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("predictions.csv"), help="output CSV file")
     parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--infer-all", action="store_true", help="recompute all rows with the full training fit")
-    parser.add_argument("--threshold", choices=("policy", "fixed"), default="policy", help="release policy or fixed 0.50")
+    parser.add_argument("--threshold", choices=("policy", "fixed", "0.53"), default="policy",
+                        help="release policy (default), fixed for 0.50, or 0.53 for comparison")
     args = parser.parse_args()
-    # Resolve user paths first. TabPFN 9.2 reads the released fit's relative checkpoint path from the cwd.
+    # Keep input and output relative to the caller when switching to the release root.
     args.input = args.input.resolve()
     args.output = args.output.resolve()
     if args.input == args.output:
