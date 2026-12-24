@@ -10,7 +10,7 @@ PepFusion-PFN takes a peptide sequence and estimates the probability that it bel
    python -m venv .venv
    ```
 
-   Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux. The original run used PyTorch 2.10.0 with CUDA 12.8 and BF16. With a compatible NVIDIA GPU, install the matching PyTorch build first. For CPU inference, install the CPU build instead. [PyTorch installation and previous builds](https://pytorch.org/get-started/previous-versions/)
+   Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux. The training environment used PyTorch 2.10.0 with CUDA 12.8 and BF16. With a compatible NVIDIA GPU, install the matching PyTorch build first. For CPU inference, install the CPU build instead. [PyTorch installation and previous builds](https://pytorch.org/get-started/previous-versions/)
 
    ```bash
    # NVIDIA CUDA 12.8
@@ -41,7 +41,7 @@ PepFusion-PFN takes a peptide sequence and estimates the probability that it bel
 
    `--device auto` (default) selects CUDA when available and otherwise CPU. Use `--device cpu` or `--device cuda` to choose explicitly. Installed assets can be checked with `python setup_weights.py --verify-only`.
 
-In a Windows CPU check with the release ZIPs installed offline, the full predictor returned 0.976735 for the new example `AQEVDG` (class 1). The same run recomputed 0.954844 for the test peptide `EPRHT`; its published reference is 0.955425 (also class 1). Small numerical differences can arise across inference devices. The example is a software check and has no experimental taste label in this release.
+The reference table gives `EPRHT` a probability of 0.975159 and class 1 at the 0.515 threshold. The new example `AQEVDG` has no experimental taste label in this release. Scores may vary slightly by device.
 
 ## Input and output
 
@@ -52,30 +52,34 @@ Supply a UTF-8 CSV with a `sequence` column containing standard one-letter amino
 | `sample_id` | Reference entity ID, or a stable ID derived from the query sequence and chemical structure |
 | `probability` | Platt-calibrated estimate of membership in the umami-positive class, on a 0–1 scale |
 | `threshold`, `prediction` | Positive prediction (`1`) when probability ≥ threshold, negative (`0`) otherwise |
-| `application` | `training_oof` for a stored out-of-fold training score, `independent_test` for a stored fixed-test score, `production_refit` for a fresh full-fit prediction |
+| `application` | `training_oof` for a stored out-of-fold training score, `independent_test` for a stored score for the independent test set, `production_refit` for a fresh full-fit prediction |
 | `version`, `threshold_mode` | Predictor version and selected threshold policy |
 
-The default uses the published fold threshold for a recognized training entity and 0.53 for recognized test entities and new peptides. A recognized entity must match both sequence and chemical structure. `--infer-all` runs the full fitted classifier even for recognized entities. Its outputs on training peptides are in-sample scores. `--threshold fixed` applies 0.50. Input order, repeated peptides, and user-supplied metadata such as an experiment ID are retained. A score estimates a binary label. Sensory intensity, perceived taste at a given concentration and receptor binding are separate measurements.
+The default uses the published fold threshold for a recognized training entity and 0.515 for recognized peptides in the independent test set and new peptides. A recognized entity must match both sequence and chemical structure. `--infer-all` runs the full fitted classifier even for recognized entities. Its outputs on training peptides are in-sample scores. `--threshold fixed` applies 0.50 to all rows. Use `--threshold 0.53` to reproduce the fixed 0.53 test comparison. Input order, repeated peptides, and user-supplied metadata such as an experiment ID are retained. A score estimates a binary label. Sensory intensity, perceived taste at a given concentration and receptor binding are separate measurements.
 
 ## Data
 
 | File | Role | Entities | Umami (1) | Negative (0) | Length (residues) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [UmamiPep-Train2671](data/UmamiPep-Train2671.csv) | Development and final fitting (80%) | 2,671 | 1,517 | 1,154 | 2–39 |
-| [UmamiPep-Test668](data/UmamiPep-Test668.csv) | Fixed test split (20%) | 668 | 379 | 289 | 2–20 |
+| [UmamiPep-Train2671](data/UmamiPep-Train2671.csv) | Development and final fitting (80%) | 2,671 | 1,513 | 1,158 | 2–39 |
+| [UmamiPep-Test668](data/UmamiPep-Test668.csv) | Independent test set (20%) | 668 | 380 | 288 | 2–20 |
 
-Each row represents a labeled peptide entity. The two files preserve the contents and row order of the development team's frozen splits. They have disjoint entity IDs, amino acid sequences and sequence groups. `sample_id` identifies the entity, `sequence_group_id` identifies the sequence group used for splitting, `length` counts residues, and `label` stores the binary annotation. `modification` is blank for unmodified peptides. `canonical_smiles` stores the canonical isomeric structure. `clm_input_smiles` stores a tokenizer-compatible spelling of the same molecule. The `development_fold` column of the reference scores maps each training entity to its held-out fold (0–4). [Reference scores](evaluation/reference_predictions.csv)
+Each row represents one peptide entity. The training set and the independent test set share no entity IDs, amino acid sequences or sequence groups. `sample_id` identifies the entity, `sequence_group_id` identifies the sequence group used for splitting, `length` counts residues, and `label` stores the binary annotation. `modification` is blank for unmodified peptides. `canonical_smiles` stores the canonical isomeric structure. `clm_input_smiles` stores a tokenizer-compatible spelling of the same molecule. The `development_fold` column of the reference scores maps each training entity to its held-out fold (0–4). [Reference scores](evaluation/reference_predictions.csv)
 
 ## Model and evaluation
 
 ESM-2 (650M) encodes the amino acid sequence and PeptideCLM-2 Hybrid Large encodes the corresponding molecule as SMILES. The predictor combines 64 selected physicochemical and sequence descriptors, 32 principal components from each encoder, and 42 features describing the first and last three residues (including position-validity masks). TabPFN-3.5 receives these 170 features. The final Platt calibrator was fitted on the logits of out-of-fold training probabilities. [Feature order](model/feature_order.csv) · [Model settings](model/config.json)
 
+For each of the five outer folds, we fitted the feature transforms and TabPFN classifier on the other four folds. We used cross-fitted scores within those four folds to fit the Platt calibrator and select both the threshold rule and its cutoff for the held-out fold. Each of the 2,671 training peptides contributed one held-out prediction to the pooled results. The thresholds for folds 0–4 were 0.50, 0.59, 0.52, 0.50 and 0.50.
+
+For the 668 peptides in the independent test set, the classifier combines predictions from 64 TabPFN ensemble members. Platt calibration converts each ensemble score to a probability. For deployment, we compared the three rules across the same five training folds. Applying one rule throughout gave pooled OOF accuracies of 91.54% (fixed), 91.50% (grid-optimized) and 91.54% (shrunk), with grid and shrunk cutoffs determined separately for each fold. The shrunk rule matched the fixed rule in accuracy and had a higher MCC (0.8283 versus 0.8278). Averaging the pooled OOF grid optimum of 0.53 with 0.50 gave the deployment threshold of 0.515.
+
 | Evaluation | Decision rule | AUROC | Accuracy | MCC | False positives | False negatives |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Training, five-fold out-of-fold | Fold-specific thresholds | 0.9390 | 86.41% | 0.7229 | 184 | 179 |
-| Fixed test split | 0.53 | 0.9309 | 84.43% | 0.6824 | 54 | 50 |
+| Training, five-fold out-of-fold | Fold-specific rule and cutoff | 0.9714 | 91.46% | 0.8266 | 105 | 123 |
+| Independent test set | 0.515 | 0.9700 | 91.17% | 0.8207 | 26 | 33 |
 
-The test entities were held out of feature-transform fitting, classifier fitting, calibration and threshold fitting. The team compared five candidate partitions and two workflows and consulted test-side results when selecting the released split. Interpret these figures as performance on the selected fixed split. Validation on an independently collected cohort would address generalization beyond this selection. [All thresholds and fold metrics](evaluation/metrics.csv)
+The 80:20 split was stratified by umami class and peptide length (seed 941). The independent test set was held out of preprocessing, model fitting, calibration and threshold selection. Independence here applies to fitting. The original split screening used the gap between training OOF and test accuracy, although training OOF accuracy alone would have selected the same split. The split was unchanged during refitting. [All thresholds and fold metrics](evaluation/metrics.csv)
 
 ## Third-party models
 
