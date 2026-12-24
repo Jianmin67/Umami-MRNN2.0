@@ -5,7 +5,7 @@
   "test_n": 668,
   "feature_recipe": "mi:D64_E32_C32@compact",
   "model_seed": 202,
-  "threshold": 0.53,
+  "threshold": 0.515,
   "checkpoint": "weights/pretrained/tabpfn/tabpfn-v3.5-20260909.safetensors",
   "name": "PepFusion-PFN",
   "n_estimators": 64,
@@ -14,18 +14,27 @@
   "train_rows": "data/UmamiPep-Train2671.csv",
   "test_rows": "data/UmamiPep-Test668.csv",
   "development_folds": "evaluation/reference_predictions.csv#development_fold",
+  "test_set_name": "independent test set",
   "holdout_used_in_fit": false,
   "holdout_used_to_choose_partition": true,
+  "split_seed": 941,
+  "refit_resplit": false,
   "partitions_compared": 5,
   "pipelines_compared": 2,
   "feature_order": "model/feature_order.csv",
   "calibration_source": "out-of-fold predictions in the training split",
   "assignment_sha256": "2eb85ab06f938ad3c0a35c3926d30e5fceefad2e39dd53251edaaae58e55f27d",
   "hashes": {
-    "fit.tabpfn_fit": "4206f9ab5d864dc6a27703c78bdd3ea0ef49170151a03b7ce51e641a14806dc8",
-    "transform.joblib": "917b3cadb8b22af2fa8881f87fc48b1cdee7fb7426d505b5dd870c932dccd75a",
-    "platt.joblib": "e1148fb9558edae286c0531b2d4b92708b2611adc66a419699e2e76cdfee4d55"
+    "fit.tabpfn_fit": "7fe6c7a4b22a5d98c8539578bb63e4e067df41f4f3926a19480b73390cd9d328",
+    "transform.joblib": "92fcec0f0de4d30673744f2f81ac9db454dd043d60907d279420e86e7da70229",
+    "platt.joblib": "cf3c9de8c08949b4e35c845e4dbf5dc3a19c8965a6f0685525e5cdb884c6e226"
   },
   "version": "2.0.0",
-  "source_fitted_archive_sha256": "070a375172c8a074713e5a3f76e168fb727ce2717243cb37a5bac578f008b023"
+  "source_fitted_archive_sha256": "7fe6c7a4b22a5d98c8539578bb63e4e067df41f4f3926a19480b73390cd9d328",
+  "threshold_style": "shrink",
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "data_sha256": {
+    "UmamiPep-Train2671.csv": "0baa3c7a2b60a51a51932dbfa6ca594592c7a7ca8aad4ae0f43dbfbe4e38e381",
+    "UmamiPep-Test668.csv": "43fe3ad8607d047432558d03b3bf78a4522d351596b09ad15747c1e8b6a9b0b7"
+  }
 }
