@@ -16,7 +16,7 @@
   "development_folds": "evaluation/reference_predictions.csv#development_fold",
   "test_set_name": "independent test set",
   "holdout_used_in_fit": false,
-  "holdout_used_to_choose_partition": true,
+  "holdout_used_to_choose_partition": false,
   "split_seed": 941,
   "refit_resplit": false,
   "partitions_compared": 5,
