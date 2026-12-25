@@ -45,7 +45,7 @@ def repository_name(value):
 
 def install(archive, asset):
     if not matches(archive, asset):
-        raise ValueError(f"Size or SHA-256 mismatch: {archive.name}. Download the v2.0.0 archive again.")
+        raise ValueError(f"Size or SHA-256 mismatch: {archive.name}. Download the archive again.")
     with ZipFile(archive) as z:
         if set(asset["members"]) != set(z.namelist()) or len(z.infolist()) != len(asset["members"]):
             raise ValueError(f"Unexpected contents: {archive.name}")

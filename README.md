@@ -21,7 +21,7 @@ PepFusion-PFN takes a peptide sequence and estimates the probability that it bel
 
    On CPU, the first command is `python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu`. CPU inference runs the same 64-member fit and can take considerably longer.
 
-2. Install the four weight archives from the **v2.0.0** GitHub Release. After a git clone, the installer finds the repository from `origin`.
+2. Install the four weight archives from the **v2.0.1** GitHub Release. After a git clone, the installer finds the repository from `origin`.
 
    ```bash
    python setup_weights.py

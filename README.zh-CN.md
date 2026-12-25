@@ -20,7 +20,7 @@ Umami-MRNN 是团队从 1.0 延续下来的系列名，PepFusion-PFN 是 2.0 预
    python -m pip install -r requirements.txt
    ```
 
-3. 用 Git 克隆仓库后，运行 `python setup_weights.py` 即可从本仓库的 **v2.0.0** Release 下载并校验四个权重包。如果用了 “Download ZIP”，运行 `python setup_weights.py --repo 用户名/仓库名`，把参数替换成浏览器地址里的实际值。也可以在 Release 手动下载四个以 `pepfusion-` 开头的 ZIP，放进同一个文件夹，保持压缩状态，然后运行下列安装命令。
+3. 用 Git 克隆仓库后，运行 `python setup_weights.py` 即可从本仓库的 **v2.0.1** Release 下载并校验四个权重包。如果用了 “Download ZIP”，运行 `python setup_weights.py --repo 用户名/仓库名`，把参数替换成浏览器地址里的实际值。也可以在 Release 手动下载四个以 `pepfusion-` 开头的 ZIP，放进同一个文件夹，保持压缩状态，然后运行下列安装命令。
 
    ```powershell
    python setup_weights.py --assets-dir "D:\Downloads\pepfusion"
