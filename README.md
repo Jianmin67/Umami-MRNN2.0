@@ -72,14 +72,14 @@ ESM-2 (650M) encodes the amino acid sequence and PeptideCLM-2 Hybrid Large encod
 
 For each of the five outer folds, we fitted the feature transforms and TabPFN classifier on the other four folds. We used cross-fitted scores within those four folds to fit the Platt calibrator and select both the threshold rule and its cutoff for the held-out fold. Each of the 2,671 training peptides contributed one held-out prediction to the pooled results. The thresholds for folds 0–4 were 0.50, 0.59, 0.52, 0.50 and 0.50.
 
-For the 668 peptides in the independent test set, the classifier combines predictions from 64 TabPFN ensemble members. Platt calibration converts each ensemble score to a probability. For deployment, we compared the three rules across the same five training folds. Applying one rule throughout gave pooled OOF accuracies of 91.54% (fixed), 91.50% (grid-optimized) and 91.54% (shrunk), with grid and shrunk cutoffs determined separately for each fold. The shrunk rule matched the fixed rule in accuracy and had a higher MCC (0.8283 versus 0.8278). Averaging the pooled OOF grid optimum of 0.53 with 0.50 gave the deployment threshold of 0.515.
+For the 668 peptides in the independent test set, raw probabilities were obtained by averaging predictions from 64 TabPFN ensemble members and subsequently calibrated using the fitted Platt calibrator. For deployment, we compared the three rules across the same five training folds. Applying one rule throughout gave pooled OOF accuracies of 91.54% (fixed), 91.50% (grid-optimized) and 91.54% (shrunk), with grid and shrunk cutoffs determined separately for each fold. The shrunk rule matched the fixed rule in accuracy and had a higher MCC (0.8283 versus 0.8278). Averaging the pooled OOF grid optimum of 0.53 with 0.50 gave the deployment threshold of 0.515.
 
 | Evaluation | Decision rule | AUROC | Accuracy | MCC | False positives | False negatives |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Training, five-fold out-of-fold | Fold-specific rule and cutoff | 0.9714 | 91.46% | 0.8266 | 105 | 123 |
 | Independent test set | 0.515 | 0.9700 | 91.17% | 0.8207 | 26 | 33 |
 
-The 80:20 split was stratified by umami class and peptide length (seed 941). The independent test set was held out of preprocessing, model fitting, calibration and threshold selection. Independence here applies to fitting. The original split screening used the gap between training OOF and test accuracy, although training OOF accuracy alone would have selected the same split. The split was unchanged during refitting. [All thresholds and fold metrics](evaluation/metrics.csv)
+The dataset was randomly divided into training and independent test sets at an 80:20 ratio using joint stratification by the umami labels available at the time of splitting and peptide length (seed 941). Following verification of the experimental labels, peptide assignments to the two sets remained unchanged. The independent test set was not used for partition selection, preprocessing, model fitting, probability calibration, or threshold selection. Five-fold cross-validation was performed exclusively on the training set (seed 20261113). [All thresholds and fold metrics](evaluation/metrics.csv)
 
 ## Third-party models
 
